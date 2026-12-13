@@ -1,0 +1,12 @@
+{
+  "k6_exit": 0,
+  "invariants_exit": 0,
+  "wall_seconds": 3.7079152079999997,
+  "native_postgres": "18.3",
+  "app_gomaxprocs": 2,
+  "app_gomemlimit": "256MiB",
+  "pool_max": 30,
+  "workload_vus": 80,
+  "workload_iterations": 800,
+  "history_paid_orders": 119000
+}

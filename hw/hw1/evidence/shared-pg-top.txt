@@ -1,0 +1,32 @@
+800|38471.805|48.090|800|SELECT sector_id FROM booking_sector_prices WHERE event_id=$1 AND sector_id=$2 FOR UPDATE
+800|13098.961|16.374|800|SELECT base_minor, step_size, growth_bps FROM booking_sector_prices WHERE event_id=$1 AND sector_id=$2 FOR SHARE
+800|3569.747|4.462|800|SELECT count(*) FROM holds WHERE event_id=$1 AND sector_id=$2 AND status=$3
+1600|253.029|0.158|1600|INSERT INTO catalog_sector_version (event_id, sector_id, version, updated_at) VALUES ($1, $2, $3, now())
+			ON CONFLICT (event_id, sector_id) DO UPDATE SET version = catalog_sector_version.version + $4, updated_at = now()
+			RETURNING version
+800|134.761|0.168|800|INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor, price_sold_count)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+1|128.347|128.347|1|SELECT count(*) FROM (
+            SELECT o.id FROM orders o LEFT JOIN order_items oi ON oi.order_id=o.id
+            LEFT JOIN holds h ON h.id=oi.hold_id GROUP BY o.id
+            HAVING count(h.id)=$1 OR count(h.price_minor)<>count(h.id) OR o.amount*$2 <> sum(h.price_minor)
+        ) bad
+1|107.699|107.699|1|SELECT (SELECT count(*) FROM (
+			SELECT h.event_id, h.seat_id, CASE h.status WHEN $1 THEN $2 ELSE $3 END AS state
+			FROM holds h WHERE h.status IN ($4 /*, ... */)
+			EXCEPT
+			SELECT event_id, seat_id, state FROM catalog_seat_state) missing)
+		+ (SELECT count(*) FROM (
+			SELECT event_id, seat_id, state FROM catalog_seat_state
+			EXCEPT
+			SELECT h.event_id, h.seat_id, CASE h.status WHEN $5 THEN $6 ELSE $7 END
+			FROM holds h WHERE h.status IN ($8 /*, ... */)) extra)
+800|98.427|0.123|800|INSERT INTO order_items (order_id, hold_id) VALUES ($1, $2)
+800|97.456|0.122|800|INSERT INTO orders (id, event_id, user_id, status, amount, idempotency_key, created_at, updated_at)
+		VALUES ($1, $2, $3, $4, $5::numeric, $6, $7, $8)
+3200|92.480|0.029|3200|SELECT o.id, o.event_id, o.user_id, o.status, o.amount::text, o.idempotency_key, o.created_at, o.updated_at,
+		coalesce(array_agg(oi.hold_id ORDER BY h.id) FILTER (WHERE oi.hold_id IS NOT NULL), $2),
+		coalesce(array_agg(h.seat_id ORDER BY h.id) FILTER (WHERE h.seat_id IS NOT NULL), $3)
+	FROM orders o
+	LEFT JOIN order_items oi ON oi.order_id = o.id
+	LEFT JOIN holds h ON h.id = oi.hold_id WHERE o.id = $1 GROUP BY o.id

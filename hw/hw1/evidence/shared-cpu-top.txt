@@ -1,0 +1,32 @@
+File: soldout-shared
+Type: cpu
+Time: 2026-12-13 22:36:51 MSK
+Duration: 8.09s, Total samples = 1.96s (24.22%)
+Showing nodes accounting for 1.81s, 92.35% of 1.96s total
+Showing top 25 nodes out of 368
+      flat  flat%   sum%        cum   cum%
+     1.28s 65.31% 65.31%      1.28s 65.31%  syscall.rawsyscalln
+     0.18s  9.18% 74.49%      0.18s  9.18%  runtime.kevent
+     0.04s  2.04% 76.53%      0.04s  2.04%  runtime.pthread_cond_signal
+     0.04s  2.04% 78.57%      0.04s  2.04%  runtime.pthread_cond_wait
+     0.02s  1.02% 79.59%      0.06s  3.06%  google.golang.org/protobuf/internal/impl.(*MessageInfo).sizePointerSlow
+     0.02s  1.02% 80.61%      0.02s  1.02%  runtime.madvise
+     0.02s  1.02% 81.63%      0.02s  1.02%  runtime.memclrNoHeapPointers
+     0.02s  1.02% 82.65%      0.02s  1.02%  runtime.pcvalue
+     0.02s  1.02% 83.67%      0.02s  1.02%  runtime.typePointers.next
+     0.02s  1.02% 84.69%      0.02s  1.02%  unicode/utf8.ValidString
+     0.01s  0.51% 85.20%      0.01s  0.51%  context.(*valueCtx).Done
+     0.01s  0.51% 85.71%      0.01s  0.51%  context.WithValue
+     0.01s  0.51% 86.22%      0.01s  0.51%  github.com/google/uuid.encodeHex
+     0.01s  0.51% 86.73%      0.48s 24.49%  github.com/jackc/pgx/v5.(*Conn).Query
+     0.01s  0.51% 87.24%      0.01s  0.51%  github.com/jackc/pgx/v5.(*Conn).deallocateInvalidatedCachedStatements
+     0.01s  0.51% 87.76%      0.07s  3.57%  github.com/jackc/pgx/v5.(*ExtendedQueryBuilder).Build
+     0.01s  0.51% 88.27%      0.03s  1.53%  github.com/jackc/pgx/v5/pgtype.(*Map).planScan
+     0.01s  0.51% 88.78%      0.01s  0.51%  github.com/jackc/pgx/v5/pgtype.Int4Codec.PlanScan
+     0.01s  0.51% 89.29%      0.01s  0.51%  github.com/jackc/pgx/v5/pgtype.TryWrapPtrSliceScanPlan
+     0.01s  0.51% 89.80%      0.03s  1.53%  google.golang.org/protobuf/internal/impl.(*MessageInfo).marshalAppendPointer
+     0.01s  0.51% 90.31%      0.01s  0.51%  google.golang.org/protobuf/internal/impl.sizeInt32NoZero
+     0.01s  0.51% 90.82%      0.01s  0.51%  internal/chacha8rand.block
+     0.01s  0.51% 91.33%      0.01s  0.51%  internal/runtime/maps.(*Map).getWithoutKeySmallFastStr
+     0.01s  0.51% 91.84%      0.01s  0.51%  log/slog.(*JSONHandler).WithAttrs
+     0.01s  0.51% 92.35%      0.01s  0.51%  reflect.Value.Elem

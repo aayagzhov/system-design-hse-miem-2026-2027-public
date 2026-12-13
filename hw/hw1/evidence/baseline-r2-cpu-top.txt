@@ -1,0 +1,32 @@
+File: soldout-baseline
+Type: cpu
+Time: 2026-12-13 22:39:12 MSK
+Duration: 8.08s, Total samples = 1.50s (18.56%)
+Showing nodes accounting for 1.50s, 100% of 1.50s total
+Showing top 25 nodes out of 248
+      flat  flat%   sum%        cum   cum%
+     0.83s 55.33% 55.33%      0.83s 55.33%  syscall.rawsyscalln
+     0.30s 20.00% 75.33%      0.30s 20.00%  runtime.kevent
+     0.19s 12.67% 88.00%      0.19s 12.67%  runtime.pthread_cond_signal
+     0.04s  2.67% 90.67%      0.04s  2.67%  runtime.pthread_cond_wait
+     0.02s  1.33% 92.00%      0.02s  1.33%  runtime.madvise
+     0.02s  1.33% 93.33%      0.02s  1.33%  runtime.usleep
+     0.01s  0.67% 94.00%      0.01s  0.67%  go.opentelemetry.io/otel/sdk/trace.(*recordingSpan).dedupeAttrs
+     0.01s  0.67% 94.67%      0.01s  0.67%  go.opentelemetry.io/otel/sdk/trace.(*tracer).Start
+     0.01s  0.67% 95.33%      0.01s  0.67%  google.golang.org/protobuf/internal/impl.(*MessageInfo).sizePointer
+     0.01s  0.67% 96.00%      0.01s  0.67%  internal/runtime/atomic.(*UnsafePointer).Load (inline)
+     0.01s  0.67% 96.67%      0.01s  0.67%  runtime.(*mspan).writeHeapBitsSmall
+     0.01s  0.67% 97.33%      0.01s  0.67%  runtime.asyncPreempt
+     0.01s  0.67% 98.00%      0.01s  0.67%  runtime.mapaccess2_faststr
+     0.01s  0.67% 98.67%      0.01s  0.67%  runtime.memclrNoHeapPointers
+     0.01s  0.67% 99.33%      0.01s  0.67%  runtime.pthread_kill
+     0.01s  0.67%   100%      0.01s  0.67%  runtime.tryDeferToSpanScan
+         0     0%   100%      0.12s  8.00%  _.goready.func1
+         0     0%   100%      0.05s  3.33%  bufio.(*Reader).Peek
+         0     0%   100%      0.05s  3.33%  bufio.(*Reader).fill
+         0     0%   100%      0.14s  9.33%  bufio.(*Writer).Flush
+         0     0%   100%      0.01s  0.67%  context.AfterFunc
+         0     0%   100%      0.01s  0.67%  github.com/exaring/otelpgx.(*Tracer).TraceAcquireEnd
+         0     0%   100%      0.51s 34.00%  github.com/go-chi/chi/v5.(*ChainHandler).ServeHTTP
+         0     0%   100%      0.51s 34.00%  github.com/go-chi/chi/v5.(*Mux).ServeHTTP
+         0     0%   100%      0.51s 34.00%  github.com/go-chi/chi/v5.(*Mux).routeHTTP

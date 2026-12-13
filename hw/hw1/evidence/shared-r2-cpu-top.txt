@@ -1,0 +1,32 @@
+File: soldout-shared
+Type: cpu
+Time: 2026-12-13 22:39:26 MSK
+Duration: 8.10s, Total samples = 1.53s (18.88%)
+Showing nodes accounting for 1.53s, 100% of 1.53s total
+Showing top 25 nodes out of 291
+      flat  flat%   sum%        cum   cum%
+     0.98s 64.05% 64.05%      0.98s 64.05%  syscall.rawsyscalln
+     0.18s 11.76% 75.82%      0.18s 11.76%  runtime.kevent
+     0.10s  6.54% 82.35%      0.10s  6.54%  runtime.pthread_cond_signal
+     0.06s  3.92% 86.27%      0.06s  3.92%  runtime.pthread_cond_wait
+     0.02s  1.31% 87.58%      0.02s  1.31%  runtime.madvise
+     0.02s  1.31% 88.89%      0.03s  1.96%  runtime.typePointers.next
+     0.01s  0.65% 89.54%      0.02s  1.31%  go.opentelemetry.io/otel/exporters/otlp/otlptrace/internal/tracetransform.KeyValues
+     0.01s  0.65% 90.20%      0.02s  1.31%  google.golang.org/protobuf/internal/impl.(*MessageInfo).sizePointerSlow
+     0.01s  0.65% 90.85%      0.01s  0.65%  google.golang.org/protobuf/internal/impl.appendFixed32NoZero
+     0.01s  0.65% 91.50%      0.01s  0.65%  google.golang.org/protobuf/internal/impl.sizeInt32NoZero
+     0.01s  0.65% 92.16%      0.01s  0.65%  internal/runtime/maps.(*Map).deleteSmall
+     0.01s  0.65% 92.81%      0.01s  0.65%  runtime.mallocgcSmallScanHeader
+     0.01s  0.65% 93.46%      0.01s  0.65%  runtime.mallocgcSmallScanNoHeaderSC2
+     0.01s  0.65% 94.12%      0.01s  0.65%  runtime.memclrNoHeapPointers
+     0.01s  0.65% 94.77%      0.01s  0.65%  runtime.memequal0
+     0.01s  0.65% 95.42%      0.01s  0.65%  runtime.memequal64
+     0.01s  0.65% 96.08%      0.01s  0.65%  runtime.memmove
+     0.01s  0.65% 96.73%      0.01s  0.65%  runtime.pthread_kill
+     0.01s  0.65% 97.39%      0.01s  0.65%  runtime.pthread_mutex_unlock
+     0.01s  0.65% 98.04%      0.01s  0.65%  runtime.scanObjectsSmall
+     0.01s  0.65% 98.69%      0.01s  0.65%  runtime.typePointers.nextFast (inline)
+     0.01s  0.65% 99.35%      0.01s  0.65%  runtime.usleep
+     0.01s  0.65%   100%      0.01s  0.65%  unicode/utf8.ValidString
+         0     0%   100%      0.06s  3.92%  _.goready.func1
+         0     0%   100%      0.03s  1.96%  bufio.(*Reader).Peek

@@ -1,0 +1,1621 @@
+{
+  "POST /v1/holds": {
+    "duration_ms": 90.273167,
+    "trace_id_base64": "3dasCCuY9tTQj4x8nraIvQ==",
+    "request_span": {
+      "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+      "spanId": "g5v04V77KJA=",
+      "flags": 257,
+      "name": "POST /v1/holds",
+      "kind": "SPAN_KIND_SERVER",
+      "startTimeUnixNano": "1797190813830868000",
+      "endTimeUnixNano": "1797190813921141167",
+      "attributes": [
+        {
+          "key": "server.address",
+          "value": {
+            "stringValue": "127.0.0.1"
+          }
+        },
+        {
+          "key": "http.request.method",
+          "value": {
+            "stringValue": "POST"
+          }
+        },
+        {
+          "key": "url.scheme",
+          "value": {
+            "stringValue": "http"
+          }
+        },
+        {
+          "key": "server.port",
+          "value": {
+            "intValue": "18080"
+          }
+        },
+        {
+          "key": "network.peer.address",
+          "value": {
+            "stringValue": "127.0.0.1"
+          }
+        },
+        {
+          "key": "network.peer.port",
+          "value": {
+            "intValue": "51458"
+          }
+        },
+        {
+          "key": "user_agent.original",
+          "value": {
+            "stringValue": "Grafana k6/1.4.2"
+          }
+        },
+        {
+          "key": "client.address",
+          "value": {
+            "stringValue": "127.0.0.1"
+          }
+        },
+        {
+          "key": "url.path",
+          "value": {
+            "stringValue": "/v1/holds"
+          }
+        },
+        {
+          "key": "network.protocol.version",
+          "value": {
+            "stringValue": "1.1"
+          }
+        },
+        {
+          "key": "enduser.id",
+          "value": {
+            "stringValue": "dfe9279b-aabd-40db-b020-83711df11ba6"
+          }
+        },
+        {
+          "key": "http.route",
+          "value": {
+            "stringValue": "/v1/holds"
+          }
+        },
+        {
+          "key": "http.request.body.size",
+          "value": {
+            "intValue": "114"
+          }
+        },
+        {
+          "key": "http.response.body.size",
+          "value": {
+            "intValue": "368"
+          }
+        },
+        {
+          "key": "http.response.status_code",
+          "value": {
+            "intValue": "201"
+          }
+        }
+      ],
+      "status": {}
+    },
+    "trace_id_hex": "ddd6ac082b98f6d4d08f8c7c9eb688bd",
+    "spans": [
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "POST /v1/holds",
+        "kind": "SPAN_KIND_SERVER",
+        "startTimeUnixNano": "1797190813830868000",
+        "endTimeUnixNano": "1797190813921141167",
+        "attributes": [
+          {
+            "key": "server.address",
+            "value": {
+              "stringValue": "127.0.0.1"
+            }
+          },
+          {
+            "key": "http.request.method",
+            "value": {
+              "stringValue": "POST"
+            }
+          },
+          {
+            "key": "url.scheme",
+            "value": {
+              "stringValue": "http"
+            }
+          },
+          {
+            "key": "server.port",
+            "value": {
+              "intValue": "18080"
+            }
+          },
+          {
+            "key": "network.peer.address",
+            "value": {
+              "stringValue": "127.0.0.1"
+            }
+          },
+          {
+            "key": "network.peer.port",
+            "value": {
+              "intValue": "51458"
+            }
+          },
+          {
+            "key": "user_agent.original",
+            "value": {
+              "stringValue": "Grafana k6/1.4.2"
+            }
+          },
+          {
+            "key": "client.address",
+            "value": {
+              "stringValue": "127.0.0.1"
+            }
+          },
+          {
+            "key": "url.path",
+            "value": {
+              "stringValue": "/v1/holds"
+            }
+          },
+          {
+            "key": "network.protocol.version",
+            "value": {
+              "stringValue": "1.1"
+            }
+          },
+          {
+            "key": "enduser.id",
+            "value": {
+              "stringValue": "dfe9279b-aabd-40db-b020-83711df11ba6"
+            }
+          },
+          {
+            "key": "http.route",
+            "value": {
+              "stringValue": "/v1/holds"
+            }
+          },
+          {
+            "key": "http.request.body.size",
+            "value": {
+              "intValue": "114"
+            }
+          },
+          {
+            "key": "http.response.body.size",
+            "value": {
+              "intValue": "368"
+            }
+          },
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "201"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "jMizBA44gEU=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "pgx.acquire",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813830879000",
+        "endTimeUnixNano": "1797190813832821458",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "IWDGJy3eRwM=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "catalog.get_event",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813832823000",
+        "endTimeUnixNano": "1797190813832905208",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* catalog.get_event */ SELECT id, name, venue_id, starts_at, sales_open_at, sales_state FROM events WHERE id = $1"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "/diAKpLLUPg=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "pgx.acquire",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813832908000",
+        "endTimeUnixNano": "1797190813837764375",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "lRaQGlap1b4=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "catalog.get_seat",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813837767000",
+        "endTimeUnixNano": "1797190813837893792",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* catalog.get_seat */\n\t\tSELECT s.id, s.sector_id, sec.venue_id, s.row_no, s.seat_no\n\t\tFROM seats s JOIN sectors sec ON sec.id = s.sector_id\n\t\tWHERE s.id = $1"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "Bsi8Gg+JfZA=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "pgx.acquire",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813838267000",
+        "endTimeUnixNano": "1797190813843376834",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "i9PUaKTQ6gs=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "sql.begin",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813843379000",
+        "endTimeUnixNano": "1797190813843430584",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "begin"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "oe/rh4cB2mY=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "booking.lock_seat",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813843432000",
+        "endTimeUnixNano": "1797190813843493458",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.lock_seat */ SELECT pg_advisory_xact_lock(hashtext($1::text), $2::int)"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "IhrukBcWAlk=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "booking.count_user_holds",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813843496000",
+        "endTimeUnixNano": "1797190813843685250",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.count_user_holds */\n\t\tSELECT count(*) FROM holds WHERE event_id = $1 AND user_id = $2 AND status IN ('active', 'confirmed')"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "QRH0CIBu1JQ=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "booking.seat_sold",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813843688000",
+        "endTimeUnixNano": "1797190813843807250",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.seat_sold */\n\t\tSELECT EXISTS (SELECT 1 FROM holds WHERE event_id = $1 AND seat_id = $2 AND status = 'confirmed')"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "6GA0hFKnl1E=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "booking.seat_held",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813843809000",
+        "endTimeUnixNano": "1797190813843868792",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.seat_held */ SELECT EXISTS (SELECT 1 FROM holds WHERE event_id=$1 AND seat_id=$2 AND status='active')"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "//iGxPijlfs=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "booking.ensure_price",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813843871000",
+        "endTimeUnixNano": "1797190813843954166",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.ensure_price */ INSERT INTO booking_sector_prices (event_id, sector_id) VALUES ($1,$2) ON CONFLICT DO NOTHING"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "eq3tEIDCHas=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "booking.lock_price",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813843957000",
+        "endTimeUnixNano": "1797190813917954333",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.lock_price */ SELECT base_minor, step_size, growth_bps FROM booking_sector_prices WHERE event_id=$1 AND sector_id=$2 FOR SHARE"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "A3xfO4MieMU=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "booking.price_sold_count",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813917958000",
+        "endTimeUnixNano": "1797190813920868792",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.price_sold_count */ SELECT count(*) FROM holds WHERE event_id=$1 AND sector_id=$2 AND status='confirmed'"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "ClX5ASCTTDU=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "booking.insert_hold",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813920872000",
+        "endTimeUnixNano": "1797190813920970250",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.insert_hold */\n\t\tINSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor, price_sold_count)\n\t\tVALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "3dasCCuY9tTQj4x8nraIvQ==",
+        "spanId": "2rVCSY0J3oQ=",
+        "parentSpanId": "g5v04V77KJA=",
+        "flags": 257,
+        "name": "sql.commit",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813920973000",
+        "endTimeUnixNano": "1797190813921131208",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "commit"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ],
+        "status": {}
+      }
+    ]
+  },
+  "POST /v1/orders/{id}/pay": {
+    "duration_ms": 104.067041,
+    "trace_id_base64": "6y85peHqxiWTvLf2dwSFAg==",
+    "request_span": {
+      "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+      "spanId": "X+tHKKFdJ7Q=",
+      "flags": 257,
+      "name": "POST /v1/orders/{id}/pay",
+      "kind": "SPAN_KIND_SERVER",
+      "startTimeUnixNano": "1797190813819499000",
+      "endTimeUnixNano": "1797190813923566041",
+      "attributes": [
+        {
+          "key": "server.address",
+          "value": {
+            "stringValue": "127.0.0.1"
+          }
+        },
+        {
+          "key": "http.request.method",
+          "value": {
+            "stringValue": "POST"
+          }
+        },
+        {
+          "key": "url.scheme",
+          "value": {
+            "stringValue": "http"
+          }
+        },
+        {
+          "key": "server.port",
+          "value": {
+            "intValue": "18080"
+          }
+        },
+        {
+          "key": "network.peer.address",
+          "value": {
+            "stringValue": "127.0.0.1"
+          }
+        },
+        {
+          "key": "network.peer.port",
+          "value": {
+            "intValue": "51519"
+          }
+        },
+        {
+          "key": "user_agent.original",
+          "value": {
+            "stringValue": "Grafana k6/1.4.2"
+          }
+        },
+        {
+          "key": "client.address",
+          "value": {
+            "stringValue": "127.0.0.1"
+          }
+        },
+        {
+          "key": "url.path",
+          "value": {
+            "stringValue": "/v1/orders/7a92308b-b79b-43cd-a96f-6540c3c348ce/pay"
+          }
+        },
+        {
+          "key": "network.protocol.version",
+          "value": {
+            "stringValue": "1.1"
+          }
+        },
+        {
+          "key": "http.route",
+          "value": {
+            "stringValue": "/v1/orders/{id}/pay"
+          }
+        },
+        {
+          "key": "http.response.body.size",
+          "value": {
+            "intValue": "367"
+          }
+        },
+        {
+          "key": "http.response.status_code",
+          "value": {
+            "intValue": "200"
+          }
+        }
+      ],
+      "status": {}
+    },
+    "trace_id_hex": "eb2f39a5e1eac62593bcb7f677048502",
+    "spans": [
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "X+tHKKFdJ7Q=",
+        "flags": 257,
+        "name": "POST /v1/orders/{id}/pay",
+        "kind": "SPAN_KIND_SERVER",
+        "startTimeUnixNano": "1797190813819499000",
+        "endTimeUnixNano": "1797190813923566041",
+        "attributes": [
+          {
+            "key": "server.address",
+            "value": {
+              "stringValue": "127.0.0.1"
+            }
+          },
+          {
+            "key": "http.request.method",
+            "value": {
+              "stringValue": "POST"
+            }
+          },
+          {
+            "key": "url.scheme",
+            "value": {
+              "stringValue": "http"
+            }
+          },
+          {
+            "key": "server.port",
+            "value": {
+              "intValue": "18080"
+            }
+          },
+          {
+            "key": "network.peer.address",
+            "value": {
+              "stringValue": "127.0.0.1"
+            }
+          },
+          {
+            "key": "network.peer.port",
+            "value": {
+              "intValue": "51519"
+            }
+          },
+          {
+            "key": "user_agent.original",
+            "value": {
+              "stringValue": "Grafana k6/1.4.2"
+            }
+          },
+          {
+            "key": "client.address",
+            "value": {
+              "stringValue": "127.0.0.1"
+            }
+          },
+          {
+            "key": "url.path",
+            "value": {
+              "stringValue": "/v1/orders/7a92308b-b79b-43cd-a96f-6540c3c348ce/pay"
+            }
+          },
+          {
+            "key": "network.protocol.version",
+            "value": {
+              "stringValue": "1.1"
+            }
+          },
+          {
+            "key": "http.route",
+            "value": {
+              "stringValue": "/v1/orders/{id}/pay"
+            }
+          },
+          {
+            "key": "http.response.body.size",
+            "value": {
+              "intValue": "367"
+            }
+          },
+          {
+            "key": "http.response.status_code",
+            "value": {
+              "intValue": "200"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "uh7m6piyOa4=",
+        "parentSpanId": "X+tHKKFdJ7Q=",
+        "flags": 257,
+        "name": "booking.PayOrder",
+        "kind": "SPAN_KIND_INTERNAL",
+        "startTimeUnixNano": "1797190813819505000",
+        "endTimeUnixNano": "1797190813923558375",
+        "attributes": [
+          {
+            "key": "order.id",
+            "value": {
+              "stringValue": "7a92308b-b79b-43cd-a96f-6540c3c348ce"
+            }
+          },
+          {
+            "key": "enduser.id",
+            "value": {
+              "stringValue": "11da28a5-698f-4dcf-9c89-fda758f0d291"
+            }
+          }
+        ],
+        "events": [
+          {
+            "timeUnixNano": "1797190813912796000",
+            "name": "outbox.append",
+            "attributes": [
+              {
+                "key": "messaging.message.id",
+                "value": {
+                  "stringValue": "4bd31c0a-530c-4d34-897e-e5e59e9d4d4f"
+                }
+              },
+              {
+                "key": "outbox.type",
+                "value": {
+                  "stringValue": "OrderPaid"
+                }
+              },
+              {
+                "key": "outbox.aggregate_id",
+                "value": {
+                  "stringValue": "7a92308b-b79b-43cd-a96f-6540c3c348ce"
+                }
+              }
+            ]
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "PDDUnMY+u4Q=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "pgx.acquire",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813819506000",
+        "endTimeUnixNano": "1797190813823887250",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "MwtscaWfzUk=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "booking.get_order",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813823889000",
+        "endTimeUnixNano": "1797190813823979958",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.get_order */ SELECT o.id, o.event_id, o.user_id, o.status, o.amount::text, o.idempotency_key, o.created_at, o.updated_at,\n\t\tcoalesce(array_agg(oi.hold_id ORDER BY h.id) FILTER (WHERE oi.hol"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "8GL/368IqbM=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "pgx.acquire",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813823983000",
+        "endTimeUnixNano": "1797190813826119333",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "Wc62J0OUZU8=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "sql.begin",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813826120000",
+        "endTimeUnixNano": "1797190813826174083",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "begin"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "g56rhT3kfyU=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "booking.lock_order",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813826176000",
+        "endTimeUnixNano": "1797190813826267167",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.lock_order */ SELECT id FROM orders WHERE id = $1 FOR UPDATE"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "KvgL/Ybwau0=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "booking.get_order_locked",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813826283000",
+        "endTimeUnixNano": "1797190813826363916",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.get_order_locked */ SELECT o.id, o.event_id, o.user_id, o.status, o.amount::text, o.idempotency_key, o.created_at, o.updated_at,\n\t\tcoalesce(array_agg(oi.hold_id ORDER BY h.id) FILTER (WHERE"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "tqqaSkPYqr4=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "booking.holds_for_update",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813826366000",
+        "endTimeUnixNano": "1797190813826464458",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.holds_for_update */ SELECT id, event_id, seat_id, user_id, status, expires_at, created_at, coalesce(sector_id, '00000000-0000-0000-0000-000000000000'::uuid), coalesce(price_minor, 0), coale"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "bUZu6pYjNn0=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "sql.commit",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813826466000",
+        "endTimeUnixNano": "1797190813826526292",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "commit"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "4/XVjpZeoqw=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "payment.Charge",
+        "kind": "SPAN_KIND_INTERNAL",
+        "startTimeUnixNano": "1797190813826528000",
+        "endTimeUnixNano": "1797190813833230542",
+        "attributes": [
+          {
+            "key": "order.id",
+            "value": {
+              "stringValue": "7a92308b-b79b-43cd-a96f-6540c3c348ce"
+            }
+          },
+          {
+            "key": "payment.amount_minor",
+            "value": {
+              "intValue": "805255"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "U0QRtSoNtGU=",
+        "parentSpanId": "4/XVjpZeoqw=",
+        "flags": 257,
+        "name": "pgx.acquire",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813826530000",
+        "endTimeUnixNano": "1797190813830906584",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "0haQIbjIfpI=",
+        "parentSpanId": "4/XVjpZeoqw=",
+        "flags": 257,
+        "name": "payment.get_by_key",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813830908000",
+        "endTimeUnixNano": "1797190813830966708",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* payment.get_by_key */ SELECT id, order_id, status, coalesce(psp_ref, ''), idempotency_key, created_at FROM payments WHERE idempotency_key = $1 ORDER BY created_at DESC LIMIT 1"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "4v5iwF7ObY0=",
+        "parentSpanId": "4/XVjpZeoqw=",
+        "flags": 257,
+        "name": "psp.emulate",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813830968000",
+        "endTimeUnixNano": "1797190813830968584",
+        "attributes": [
+          {
+            "key": "psp.delay_ms",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "jDJ0VX1iCVk=",
+        "parentSpanId": "4/XVjpZeoqw=",
+        "flags": 257,
+        "name": "pgx.acquire",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813830971000",
+        "endTimeUnixNano": "1797190813833004500",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "NMxppwTeOpo=",
+        "parentSpanId": "4/XVjpZeoqw=",
+        "flags": 257,
+        "name": "payment.insert",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813833006000",
+        "endTimeUnixNano": "1797190813833227167",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* payment.insert */\n\t\tINSERT INTO payments (id, order_id, status, psp_ref, idempotency_key, created_at) VALUES ($1, $2, $3, $4, $5, $6)"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "UzNIAW5X9Lw=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "pgx.acquire",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813833233000",
+        "endTimeUnixNano": "1797190813838394458",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "qVzG3EK+aGU=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "sql.begin",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813838397000",
+        "endTimeUnixNano": "1797190813838617209",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "begin"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "ywzLXw73T+c=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "booking.lock_order",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813838620000",
+        "endTimeUnixNano": "1797190813838819875",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.lock_order */ SELECT id FROM orders WHERE id = $1 FOR UPDATE"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "aN2jFTf3CIA=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "booking.get_order_locked",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813838823000",
+        "endTimeUnixNano": "1797190813839021625",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.get_order_locked */ SELECT o.id, o.event_id, o.user_id, o.status, o.amount::text, o.idempotency_key, o.created_at, o.updated_at,\n\t\tcoalesce(array_agg(oi.hold_id ORDER BY h.id) FILTER (WHERE"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "1+DEsGR00vY=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "booking.holds_for_update",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813839025000",
+        "endTimeUnixNano": "1797190813839124209",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.holds_for_update */ SELECT id, event_id, seat_id, user_id, status, expires_at, created_at, coalesce(sector_id, '00000000-0000-0000-0000-000000000000'::uuid), coalesce(price_minor, 0), coale"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "12DX3Yb6cBA=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "booking.lock_price_pay",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813839128000",
+        "endTimeUnixNano": "1797190813912625167",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.lock_price_pay */ SELECT sector_id FROM booking_sector_prices WHERE event_id=$1 AND sector_id=$2 FOR UPDATE"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "qygi/x328A0=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "booking.update_hold",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813912628000",
+        "endTimeUnixNano": "1797190813912702667",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.update_hold */ UPDATE holds SET status = $2, expires_at = $3 WHERE id = $1"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "fPDBZ2pqMHw=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "booking.update_order",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813912704000",
+        "endTimeUnixNano": "1797190813912748541",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* booking.update_order */ UPDATE orders SET status = $2, updated_at = $3 WHERE id = $1"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "mZSCsW5+kWM=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "outbox.insert",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813912754000",
+        "endTimeUnixNano": "1797190813912795083",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* outbox.insert */\n\t\tINSERT INTO outbox (id, aggregatetype, aggregateid, type, payload, traceparent) VALUES ($1, $2, $3, $4, $5, $6)"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "bHi7AHixuDI=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "sql.commit",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813912798000",
+        "endTimeUnixNano": "1797190813912867500",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "commit"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "I6riZJ1SaM8=",
+        "parentSpanId": "uh7m6piyOa4=",
+        "flags": 257,
+        "name": "ticketing.Issue",
+        "kind": "SPAN_KIND_INTERNAL",
+        "startTimeUnixNano": "1797190813912870000",
+        "endTimeUnixNano": "1797190813923557375",
+        "attributes": [
+          {
+            "key": "order.id",
+            "value": {
+              "stringValue": "7a92308b-b79b-43cd-a96f-6540c3c348ce"
+            }
+          },
+          {
+            "key": "tickets.seats",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "oUFCUxxaNHg=",
+        "parentSpanId": "I6riZJ1SaM8=",
+        "flags": 257,
+        "name": "pgx.acquire",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813912873000",
+        "endTimeUnixNano": "1797190813921173250",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          }
+        ],
+        "status": {}
+      },
+      {
+        "traceId": "6y85peHqxiWTvLf2dwSFAg==",
+        "spanId": "Lqr99BoeM0I=",
+        "parentSpanId": "I6riZJ1SaM8=",
+        "flags": 257,
+        "name": "ticketing.insert",
+        "kind": "SPAN_KIND_CLIENT",
+        "startTimeUnixNano": "1797190813921176000",
+        "endTimeUnixNano": "1797190813923556333",
+        "attributes": [
+          {
+            "key": "db.system.name",
+            "value": {
+              "stringValue": "postgresql"
+            }
+          },
+          {
+            "key": "db.statement",
+            "value": {
+              "stringValue": "/* ticketing.insert */\n\t\tINSERT INTO tickets (id, order_id, event_id, seat_id, code, issued_at) VALUES ($1, $2, $3, $4, $5, $6)\n\t\tON CONFLICT (order_id, seat_id) DO NOTHING"
+            }
+          },
+          {
+            "key": "pgx.rows_affected",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {}
+      }
+    ]
+  }
+}

@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -96,9 +97,9 @@ func (q *queries) SeatSold(ctx context.Context, eventID uuid.UUID, seatID int64)
 // InsertHold — новый hold; нарушение uniq_active_hold / holds_taken_uidx → ErrSeatHeld.
 func (q *queries) InsertHold(ctx context.Context, h domain.Hold) error {
 	_, err := q.db.Exec(ctx, `/* booking.insert_hold */
-		INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-		h.ID, h.EventID, h.SeatID, h.UserID, h.Status, h.ExpiresAt, h.CreatedAt)
+		INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor, price_sold_count)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+		h.ID, h.EventID, h.SeatID, h.UserID, h.Status, h.ExpiresAt, h.CreatedAt, h.SectorID, h.PriceMinor, h.PriceSoldCount)
 	if db.IsUniqueViolation(err, "") {
 		return api.ErrSeatHeld
 	}
@@ -108,11 +109,11 @@ func (q *queries) InsertHold(ctx context.Context, h domain.Hold) error {
 	return nil
 }
 
-const holdCols = "id, event_id, seat_id, user_id, status, expires_at, created_at"
+const holdCols = "id, event_id, seat_id, user_id, status, expires_at, created_at, coalesce(sector_id, '00000000-0000-0000-0000-000000000000'::uuid), coalesce(price_minor, 0), coalesce(price_sold_count, 0)"
 
 func scanHold(row pgx.Row) (domain.Hold, error) {
 	var h domain.Hold
-	err := row.Scan(&h.ID, &h.EventID, &h.SeatID, &h.UserID, &h.Status, &h.ExpiresAt, &h.CreatedAt)
+	err := row.Scan(&h.ID, &h.EventID, &h.SeatID, &h.UserID, &h.Status, &h.ExpiresAt, &h.CreatedAt, &h.SectorID, &h.PriceMinor, &h.PriceSoldCount)
 	return h, err
 }
 
@@ -357,4 +358,58 @@ func (q *queries) CountActiveHolds(ctx context.Context) (int64, error) {
 		return 0, fmt.Errorf("booking/pg: count active holds: %w", err)
 	}
 	return n, nil
+}
+
+// QuotePrice сериализуется с оплатой сектора. Считаем только confirmed, не active.
+func (q *queries) QuotePrice(ctx context.Context, eventID, sectorID uuid.UUID) (int64, int64, error) {
+	if sectorID == uuid.Nil {
+		return 0, 0, fmt.Errorf("%w: у места нет сектора", api.ErrValidation)
+	}
+	if _, err := q.db.Exec(ctx, `/* booking.ensure_price */ INSERT INTO booking_sector_prices (event_id, sector_id) VALUES ($1,$2) ON CONFLICT DO NOTHING`, eventID, sectorID); err != nil {
+		return 0, 0, fmt.Errorf("booking/pg: создать политику цены: %w", err)
+	}
+	var p domain.SectorPrice
+	if err := q.db.QueryRow(ctx, `/* booking.lock_price */ SELECT base_minor, step_size, growth_bps FROM booking_sector_prices WHERE event_id=$1 AND sector_id=$2 FOR SHARE`, eventID, sectorID).Scan(&p.BaseMinor, &p.StepSize, &p.GrowthBPS); err != nil {
+		return 0, 0, fmt.Errorf("booking/pg: заблокировать цену: %w", err)
+	}
+	var sold int64
+	if err := q.db.QueryRow(ctx, `/* booking.price_sold_count */ SELECT count(*) FROM holds WHERE event_id=$1 AND sector_id=$2 AND status='confirmed'`, eventID, sectorID).Scan(&sold); err != nil {
+		return 0, 0, fmt.Errorf("booking/pg: посчитать продажи сектора: %w", err)
+	}
+	price, err := p.Quote(sold)
+	return price, sold, err
+}
+
+// LockPriceSectors — один порядок блокировок для заказов с несколькими секторами.
+func (q *queries) LockPriceSectors(ctx context.Context, holds []domain.Hold) error {
+	sectors := make(map[string]domain.Hold)
+	for _, h := range holds {
+		if h.SectorID == uuid.Nil {
+			return fmt.Errorf("%w: неопределённый сектор старого hold", api.ErrValidation)
+		}
+		sectors[h.EventID.String()+h.SectorID.String()] = h
+	}
+	keys := make([]string, 0, len(sectors))
+	for key := range sectors {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+	for _, key := range keys {
+		h := sectors[key]
+		var sector uuid.UUID
+		if err := q.db.QueryRow(ctx, `/* booking.lock_price_pay */ SELECT sector_id FROM booking_sector_prices WHERE event_id=$1 AND sector_id=$2 FOR UPDATE`, h.EventID, h.SectorID).Scan(&sector); err != nil {
+			return fmt.Errorf("booking/pg: заблокировать сектор оплаты: %w", err)
+		}
+	}
+	return nil
+}
+
+// SeatHeld проверяется под advisory-lock места до захвата ценового lock.
+func (q *queries) SeatHeld(ctx context.Context, eventID uuid.UUID, seatID int64) (bool, error) {
+	var held bool
+	err := q.db.QueryRow(ctx, `/* booking.seat_held */ SELECT EXISTS (SELECT 1 FROM holds WHERE event_id=$1 AND seat_id=$2 AND status='active')`, eventID, seatID).Scan(&held)
+	if err != nil {
+		return false, fmt.Errorf("booking/pg: активный hold: %w", err)
+	}
+	return held, nil
 }

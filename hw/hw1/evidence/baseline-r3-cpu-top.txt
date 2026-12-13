@@ -1,0 +1,32 @@
+File: soldout-baseline
+Type: cpu
+Time: 2026-12-13 22:39:58 MSK
+Duration: 8.08s, Total samples = 1.45s (17.94%)
+Showing nodes accounting for 1.45s, 100% of 1.45s total
+Showing top 25 nodes out of 313
+      flat  flat%   sum%        cum   cum%
+     0.77s 53.10% 53.10%      0.77s 53.10%  syscall.rawsyscalln
+     0.26s 17.93% 71.03%      0.26s 17.93%  runtime.kevent
+     0.11s  7.59% 78.62%      0.11s  7.59%  runtime.pthread_cond_signal
+     0.08s  5.52% 84.14%      0.08s  5.52%  runtime.pthread_cond_wait
+     0.03s  2.07% 86.21%      0.03s  2.07%  runtime.usleep
+     0.01s  0.69% 86.90%      0.01s  0.69%  context.(*valueCtx).Done
+     0.01s  0.69% 87.59%      0.01s  0.69%  go.opentelemetry.io/otel/sdk/trace.(*tracer).newRecordingSpan
+     0.01s  0.69% 88.28%      0.01s  0.69%  google.golang.org/protobuf/internal/impl.appendInt64
+     0.01s  0.69% 88.97%      0.01s  0.69%  internal/sync.(*Mutex).Unlock
+     0.01s  0.69% 89.66%      0.01s  0.69%  reflect.Value.Elem
+     0.01s  0.69% 90.34%      0.01s  0.69%  runtime.(*pallocBits).summarize
+     0.01s  0.69% 91.03%      0.01s  0.69%  runtime.(*spanInlineMarkBits).tryAcquire
+     0.01s  0.69% 91.72%      0.01s  0.69%  runtime.chansend
+     0.01s  0.69% 92.41%      0.01s  0.69%  runtime.getitab
+     0.01s  0.69% 93.10%      0.01s  0.69%  runtime.madvise
+     0.01s  0.69% 93.79%      0.01s  0.69%  runtime.mallocgcSmallScanNoHeaderSC2
+     0.01s  0.69% 94.48%      0.01s  0.69%  runtime.memclrNoHeapPointers
+     0.01s  0.69% 95.17%      0.01s  0.69%  runtime.memmove
+     0.01s  0.69% 95.86%      0.01s  0.69%  runtime.nextFreeFast
+     0.01s  0.69% 96.55%      0.01s  0.69%  runtime.pthread_kill
+     0.01s  0.69% 97.24%      0.01s  0.69%  runtime.rawstringtmp
+     0.01s  0.69% 97.93%      0.01s  0.69%  runtime.traceEnabled
+     0.01s  0.69% 98.62%      0.02s  1.38%  runtime.tryDeferToSpanScan
+     0.01s  0.69% 99.31%      0.01s  0.69%  runtime.typePointers.next
+     0.01s  0.69%   100%      0.01s  0.69%  runtime/pprof.(*profMap).lookup

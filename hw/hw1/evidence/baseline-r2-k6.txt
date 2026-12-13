@@ -1,0 +1,96 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /Users/aayagzhov/Documents/ChatGPT/study/assignments/system-design-hw1/soldout/k6/dynamic-price.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 80 max VUs, 1m30s max duration (incl. graceful stop):
+              * purchase: 800 iterations shared among 80 VUs (maxDuration: 1m0s, gracefulStop: 30s)
+
+
+running (0m01.0s), 80/80 VUs, 150 complete and 0 interrupted iterations
+purchase   [  19% ] 80 VUs  0m01.0s/1m0s  150/800 shared iters
+
+running (0m02.0s), 80/80 VUs, 394 complete and 0 interrupted iterations
+purchase   [  49% ] 80 VUs  0m02.0s/1m0s  394/800 shared iters
+
+running (0m03.0s), 80/80 VUs, 638 complete and 0 interrupted iterations
+purchase   [  80% ] 80 VUs  0m03.0s/1m0s  638/800 shared iters
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:hold}
+    ✗ 'p(99)<300' p(99)=361.83ms
+
+    http_req_duration{name:order}
+    ✓ 'p(99)<500' p(99)=206.33ms
+
+    http_req_duration{name:pay}
+    ✓ 'p(99)<1000' p(99)=194.72ms
+
+    http_req_duration{name:tickets}
+    ✓ 'p(99)<500' p(99)=60.79ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    v2_completed
+    ✓ 'count>=800' count=800
+
+    v2_server_errors
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 5600    1638.264236/s
+    checks_succeeded...: 100.00% 5600 out of 5600
+    checks_failed......: 0.00%   0 out of 5600
+
+    ✓ queue/join 200
+    ✓ hold 201
+    ✓ order 201, цена из hold
+    ✓ paid, цена сохранена
+    ✓ повтор pay не меняет сумму
+    ✓ снимок цены сохранён
+    ✓ билет выдан
+
+    CUSTOM
+    v2_completed...................: 800    234.037748/s
+    v2_server_errors...............: 0.00%  0 out of 4800
+
+    HTTP
+    http_req_duration..............: avg=48.49ms  p(50)=23.46ms  p(95)=157.22ms p(99)=223.99ms max=384.42ms
+      { expected_response:true }...: avg=48.49ms  p(50)=23.46ms  p(95)=157.22ms p(99)=223.99ms max=384.42ms
+      { name:hold }................: avg=119.55ms p(50)=115.57ms p(95)=248.94ms p(99)=361.83ms max=384.42ms
+      { name:order }...............: avg=40.06ms  p(50)=34.12ms  p(95)=75.21ms  p(99)=206.33ms max=241.89ms
+      { name:pay }.................: avg=66.67ms  p(50)=38.28ms  p(95)=182.04ms p(99)=194.72ms max=236.58ms
+      { name:tickets }.............: avg=16.48ms  p(50)=13.06ms  p(95)=41.33ms  p(99)=60.79ms  max=68.77ms 
+    http_req_failed................: 0.00%  0 out of 5600
+    http_reqs......................: 5600   1638.264236/s
+
+    EXECUTION
+    iteration_duration.............: avg=339.97ms p(50)=328.94ms p(95)=513.4ms  p(99)=590.33ms max=591.79ms
+    iterations.....................: 800    234.037748/s
+    vus............................: 80     min=80        max=80
+    vus_max........................: 80     min=80        max=80
+
+    NETWORK
+    data_received..................: 2.6 MB 753 kB/s
+    data_sent......................: 1.1 MB 330 kB/s
+
+
+
+
+running (0m03.4s), 00/80 VUs, 800 complete and 0 interrupted iterations
+purchase ✓ [ 100% ] 80 VUs  0m03.4s/1m0s  800/800 shared iters
+time="2026-12-13T22:39:15+03:00" level=error msg="thresholds on metrics 'http_req_duration{name:hold}' have been crossed"

@@ -1,0 +1,23 @@
+800|29486.192|36.858|800|SELECT sector_id FROM booking_sector_prices WHERE event_id=$1 AND sector_id=$2 FOR UPDATE
+800|17996.410|22.496|800|SELECT base_minor, step_size, growth_bps FROM booking_sector_prices WHERE event_id=$1 AND sector_id=$2 FOR SHARE
+1600|1416.164|0.885|1600|INSERT INTO catalog_sector_version (event_id, sector_id, version, updated_at) VALUES ($1, $2, $3, now())
+			ON CONFLICT (event_id, sector_id) DO UPDATE SET version = catalog_sector_version.version + $4, updated_at = now()
+			RETURNING version
+800|372.625|0.466|800|INSERT INTO orders (id, event_id, user_id, status, amount, idempotency_key, created_at, updated_at)
+		VALUES ($1, $2, $3, $4, $5::numeric, $6, $7, $8)
+800|231.660|0.290|800|INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor, price_sold_count)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+800|197.188|0.246|800|INSERT INTO notifications (id, order_id, event_id, user_id, kind, payload, status, created_at, updated_at)
+				VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8)
+				ON CONFLICT (order_id, kind) DO NOTHING
+800|192.049|0.240|800|INSERT INTO order_items (order_id, hold_id) VALUES ($1, $2)
+800|172.158|0.215|800|SELECT EXISTS (
+			SELECT $1 FROM order_items oi JOIN orders o ON o.id = oi.order_id
+			WHERE oi.hold_id = ANY($2) AND o.status IN ($3 /*, ... */))
+1600|137.280|0.086|800|INSERT INTO tickets (id, order_id, event_id, seat_id, code, issued_at) VALUES ($1, $2, $3, $4, $5, $6)
+		ON CONFLICT (order_id, seat_id) DO NOTHING
+1|136.522|136.522|1|SELECT count(*) FROM (
+            SELECT o.id FROM orders o LEFT JOIN order_items oi ON oi.order_id=o.id
+            LEFT JOIN holds h ON h.id=oi.hold_id GROUP BY o.id
+            HAVING count(h.id)=$1 OR count(h.price_minor)<>count(h.id) OR o.amount*$2 <> sum(h.price_minor)
+        ) bad

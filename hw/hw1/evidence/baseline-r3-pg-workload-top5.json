@@ -1,0 +1,37 @@
+[
+  {
+    "calls": 800,
+    "total_exec_time": 48022.817,
+    "mean_exec_time": 60.029,
+    "rows": 800,
+    "query": "SELECT base_minor, step_size, growth_bps FROM booking_sector_prices WHERE event_id=$1 AND sector_id=$2 FOR UPDATE"
+  },
+  {
+    "calls": 800,
+    "total_exec_time": 28955.818,
+    "mean_exec_time": 36.195,
+    "rows": 800,
+    "query": "SELECT sector_id FROM booking_sector_prices WHERE event_id=$1 AND sector_id=$2 FOR UPDATE"
+  },
+  {
+    "calls": 800,
+    "total_exec_time": 2114.779,
+    "mean_exec_time": 2.643,
+    "rows": 800,
+    "query": "SELECT count(*) FROM holds WHERE event_id=$1 AND sector_id=$2 AND status=$3"
+  },
+  {
+    "calls": 1600,
+    "total_exec_time": 159.23,
+    "mean_exec_time": 0.1,
+    "rows": 1600,
+    "query": "INSERT INTO catalog_sector_version (event_id, sector_id, version, updated_at) VALUES ($1, $2, $3, now())\n\t\t\tON CONFLICT (event_id, sector_id) DO UPDATE SET version = catalog_sector_version.version + $4, updated_at = now()\n\t\t\tRETURNING version"
+  },
+  {
+    "calls": 800,
+    "total_exec_time": 70.705,
+    "mean_exec_time": 0.088,
+    "rows": 800,
+    "query": "INSERT INTO notifications (id, order_id, event_id, user_id, kind, payload, status, created_at, updated_at)\n\t\t\t\tVALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8)\n\t\t\t\tON CONFLICT (order_id, kind) DO NOTHING"
+  }
+]

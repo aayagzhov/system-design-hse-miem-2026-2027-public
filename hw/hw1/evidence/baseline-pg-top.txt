@@ -1,0 +1,41 @@
+800|46757.097|58.446|800|SELECT base_minor, step_size, growth_bps FROM booking_sector_prices WHERE event_id=$1 AND sector_id=$2 FOR UPDATE
+800|26375.043|32.969|800|SELECT sector_id FROM booking_sector_prices WHERE event_id=$1 AND sector_id=$2 FOR UPDATE
+800|1989.862|2.487|800|SELECT count(*) FROM holds WHERE event_id=$1 AND sector_id=$2 AND status=$3
+1600|133.357|0.083|1600|INSERT INTO catalog_sector_version (event_id, sector_id, version, updated_at) VALUES ($1, $2, $3, now())
+			ON CONFLICT (event_id, sector_id) DO UPDATE SET version = catalog_sector_version.version + $4, updated_at = now()
+			RETURNING version
+1|126.425|126.425|1|SELECT count(*) FROM (
+            SELECT o.id FROM orders o LEFT JOIN order_items oi ON oi.order_id=o.id
+            LEFT JOIN holds h ON h.id=oi.hold_id GROUP BY o.id
+            HAVING count(h.id)=$1 OR count(h.price_minor)<>count(h.id) OR o.amount*$2 <> sum(h.price_minor)
+        ) bad
+1|117.008|117.008|1|SELECT (SELECT count(*) FROM (
+			SELECT h.event_id, h.seat_id, CASE h.status WHEN $1 THEN $2 ELSE $3 END AS state
+			FROM holds h WHERE h.status IN ($4 /*, ... */)
+			EXCEPT
+			SELECT event_id, seat_id, state FROM catalog_seat_state) missing)
+		+ (SELECT count(*) FROM (
+			SELECT event_id, seat_id, state FROM catalog_seat_state
+			EXCEPT
+			SELECT h.event_id, h.seat_id, CASE h.status WHEN $5 THEN $6 ELSE $7 END
+			FROM holds h WHERE h.status IN ($8 /*, ... */)) extra)
+1|95.970|95.970|1|SELECT count(*) FROM orders o
+		LEFT JOIN (
+			SELECT payload->>$1 AS order_id, count(*) AS n
+			FROM notifications WHERE kind = $2 GROUP BY 1
+		) n ON n.order_id = o.id::text
+		WHERE o.status = $3 AND coalesce(n.n, $4) <> $5
+800|73.548|0.092|800|INSERT INTO notifications (id, order_id, event_id, user_id, kind, payload, status, created_at, updated_at)
+				VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8)
+				ON CONFLICT (order_id, kind) DO NOTHING
+1|63.529|63.529|1|SELECT count(*) FROM orders o
+		JOIN order_items oi ON oi.order_id = o.id
+		JOIN holds h ON h.id = oi.hold_id
+		LEFT JOIN tickets t ON t.order_id = o.id AND t.seat_id = h.seat_id
+		WHERE o.status = $1 AND t.id IS NULL
+3200|57.247|0.018|3200|SELECT o.id, o.event_id, o.user_id, o.status, o.amount::text, o.idempotency_key, o.created_at, o.updated_at,
+		coalesce(array_agg(oi.hold_id ORDER BY h.id) FILTER (WHERE oi.hold_id IS NOT NULL), $2),
+		coalesce(array_agg(h.seat_id ORDER BY h.id) FILTER (WHERE h.seat_id IS NOT NULL), $3)
+	FROM orders o
+	LEFT JOIN order_items oi ON oi.order_id = o.id
+	LEFT JOIN holds h ON h.id = oi.hold_id WHERE o.id = $1 GROUP BY o.id
