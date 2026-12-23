@@ -24,8 +24,11 @@ import (
 
 // Tx — операции внутри транзакции.
 type Tx interface {
+	QuotePrice(ctx context.Context, eventID, sectorID uuid.UUID) (int64, int64, error)
+	LockPriceSectors(ctx context.Context, holds []domain.Hold) error
 	LockSeat(ctx context.Context, eventID uuid.UUID, seatID int64) error
 	CountUserHolds(ctx context.Context, eventID, userID uuid.UUID) (int, error)
+	SeatHeld(ctx context.Context, eventID uuid.UUID, seatID int64) (bool, error)
 	SeatSold(ctx context.Context, eventID uuid.UUID, seatID int64) (bool, error)
 	InsertHold(ctx context.Context, h domain.Hold) error
 	GetHoldsForUpdate(ctx context.Context, ids []uuid.UUID) ([]domain.Hold, error)
@@ -61,10 +64,9 @@ type ReleasedHold struct {
 
 // Options — настройки сервиса.
 type Options struct {
-	HoldTTL          time.Duration
-	TicketPriceMinor int64
-	Faults           faults.Flags
-	Events           eventbus.Publisher // события SeatStateChanged после commit; nil = не публиковать
+	HoldTTL time.Duration
+	Faults  faults.Flags
+	Events  eventbus.Publisher // события SeatStateChanged после commit; nil = не публиковать
 }
 
 // Service — реализация api.Service.
@@ -137,6 +139,18 @@ func (s *Service) CreateHold(ctx context.Context, in api.CreateHoldInput) (api.H
 		}
 		if sold {
 			return api.ErrSeatSold
+		}
+		held, err := tx.SeatHeld(ctx, in.EventID, in.SeatID)
+		if err != nil {
+			return err
+		}
+		if held {
+			return api.ErrSeatHeld
+		}
+		hold.SectorID = seat.SectorID
+		hold.PriceMinor, hold.PriceSoldCount, err = tx.QuotePrice(ctx, in.EventID, seat.SectorID)
+		if err != nil {
+			return err
 		}
 		return tx.InsertHold(ctx, hold) // I1: uniq_active_hold → ErrSeatHeld
 	})
@@ -212,7 +226,7 @@ func (s *Service) CreateOrder(ctx context.Context, in api.CreateOrderInput) (api
 		if len(holds) != len(uniqueIDs(in.HoldIDs)) {
 			return api.ErrHoldNotFound
 		}
-		order, err = domain.NewOrder(holds, in.UserID, in.IdempotencyKey, s.opts.TicketPriceMinor, s.now())
+		order, err = domain.NewOrder(holds, in.UserID, in.IdempotencyKey, s.now())
 		if err != nil {
 			return err
 		}
@@ -356,6 +370,9 @@ func (s *Service) payOrder(ctx context.Context, in api.PayOrderInput) (api.Order
 		}
 		holds, err := tx.GetHoldsForUpdate(ctx, o.HoldIDs)
 		if err != nil {
+			return err
+		}
+		if err := tx.LockPriceSectors(ctx, holds); err != nil {
 			return err
 		}
 		for i := range holds {

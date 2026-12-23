@@ -1,0 +1,5 @@
+?   	github.com/nikolaysavelev/soldout/internal/booking/adapters/http	[no test files]
+ok  	github.com/nikolaysavelev/soldout/internal/booking/adapters/pg	2.543s
+?   	github.com/nikolaysavelev/soldout/internal/booking/api	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/booking/app	[no test files]
+ok  	github.com/nikolaysavelev/soldout/internal/booking/domain	1.394s

@@ -1,0 +1,92 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /Users/aayagzhov/Documents/ChatGPT/study/assignments/system-design-hw1/soldout/k6/dynamic-price.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 80 max VUs, 1m30s max duration (incl. graceful stop):
+              * purchase: 800 iterations shared among 80 VUs (maxDuration: 1m0s, gracefulStop: 30s)
+
+
+running (0m01.0s), 80/80 VUs, 240 complete and 0 interrupted iterations
+purchase   [  30% ] 80 VUs  0m01.0s/1m0s  240/800 shared iters
+
+running (0m02.0s), 80/80 VUs, 554 complete and 0 interrupted iterations
+purchase   [  69% ] 80 VUs  0m02.0s/1m0s  554/800 shared iters
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:hold}
+    ✓ 'p(99)<300' p(99)=200.33ms
+
+    http_req_duration{name:order}
+    ✓ 'p(99)<500' p(99)=94.91ms
+
+    http_req_duration{name:pay}
+    ✓ 'p(99)<1000' p(99)=161.2ms
+
+    http_req_duration{name:tickets}
+    ✓ 'p(99)<500' p(99)=56.21ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    v2_completed
+    ✓ 'count>=800' count=800
+
+    v2_server_errors
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 5600    2104.025263/s
+    checks_succeeded...: 100.00% 5600 out of 5600
+    checks_failed......: 0.00%   0 out of 5600
+
+    ✓ queue/join 200
+    ✓ hold 201
+    ✓ order 201, цена из hold
+    ✓ paid, цена сохранена
+    ✓ повтор pay не меняет сумму
+    ✓ снимок цены сохранён
+    ✓ билет выдан
+
+    CUSTOM
+    v2_completed...................: 800    300.575038/s
+    v2_server_errors...............: 0.00%  0 out of 4800
+
+    HTTP
+    http_req_duration..............: avg=37.71ms  p(50)=18.18ms  p(95)=131.49ms p(99)=157.64ms max=215.97ms
+      { expected_response:true }...: avg=37.71ms  p(50)=18.18ms  p(95)=131.49ms p(99)=157.64ms max=215.97ms
+      { name:hold }................: avg=92.42ms  p(50)=99.61ms  p(95)=147.74ms p(99)=200.33ms max=215.97ms
+      { name:order }...............: avg=31.14ms  p(50)=28.73ms  p(95)=66.76ms  p(99)=94.91ms  max=123.42ms
+      { name:pay }.................: avg=52.42ms  p(50)=34.3ms   p(95)=145.23ms p(99)=161.2ms  max=185.83ms
+      { name:tickets }.............: avg=13.05ms  p(50)=8.56ms   p(95)=38.73ms  p(99)=56.21ms  max=68.66ms 
+    http_req_failed................: 0.00%  0 out of 5600
+    http_reqs......................: 5600   2104.025263/s
+
+    EXECUTION
+    iteration_duration.............: avg=264.47ms p(50)=258.98ms p(95)=322.75ms p(99)=416.76ms max=430.86ms
+    iterations.....................: 800    300.575038/s
+    vus............................: 80     min=80        max=80
+    vus_max........................: 80     min=80        max=80
+
+    NETWORK
+    data_received..................: 2.6 MB 967 kB/s
+    data_sent......................: 1.1 MB 423 kB/s
+
+
+
+
+running (0m02.7s), 00/80 VUs, 800 complete and 0 interrupted iterations
+purchase ✓ [ 100% ] 80 VUs  0m02.7s/1m0s  800/800 shared iters

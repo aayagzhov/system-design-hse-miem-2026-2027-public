@@ -9,9 +9,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/testcontainers/testcontainers-go"
-	tcpostgres "github.com/testcontainers/testcontainers-go/modules/postgres"
-	"github.com/testcontainers/testcontainers-go/wait"
+	"github.com/jackc/pgx/v5"
 
 	bookingpg "github.com/nikolaysavelev/soldout/internal/booking/adapters/pg"
 	"github.com/nikolaysavelev/soldout/internal/booking/api"
@@ -19,6 +17,11 @@ import (
 	catalogapi "github.com/nikolaysavelev/soldout/internal/catalog/api"
 	"github.com/nikolaysavelev/soldout/internal/platform/db"
 	queueapi "github.com/nikolaysavelev/soldout/internal/queue/api"
+	"github.com/testcontainers/testcontainers-go"
+	tcpostgres "github.com/testcontainers/testcontainers-go/modules/postgres"
+	"github.com/testcontainers/testcontainers-go/wait"
+	"net/url"
+	"os"
 )
 
 // Интеграционный тест: два (и более) конкурентных hold на одно место → ровно один успех (I1).
@@ -30,19 +33,7 @@ func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
 	defer cancel()
 
-	pgc, err := tcpostgres.Run(ctx, "postgres:17-alpine",
-		tcpostgres.WithDatabase("soldout"), tcpostgres.WithUsername("soldout"), tcpostgres.WithPassword("soldout"),
-		testcontainers.WithWaitStrategy(wait.ForLog("database system is ready to accept connections").WithOccurrence(2).WithStartupTimeout(60*time.Second)),
-	)
-	if err != nil {
-		t.Fatalf("postgres container: %v", err)
-	}
-	t.Cleanup(func() { _ = pgc.Terminate(context.Background()) })
-
-	url, err := pgc.ConnectionString(ctx, "sslmode=disable")
-	if err != nil {
-		t.Fatal(err)
-	}
+	url := testDatabaseURL(t, ctx)
 	if err := db.Migrate(ctx, url, slog.Default()); err != nil {
 		t.Fatalf("migrate: %v", err)
 	}
@@ -58,7 +49,7 @@ func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
 	eventID := uuid.MustParse("10000000-0000-4000-8000-000000000001")
 	venueID := uuid.MustParse("20000000-0000-4000-8000-000000000001")
 	svc := app.New(bookingpg.New(pool), fakeCatalog{eventID: eventID, venueID: venueID}, fakeQueue{}, fakePayment{}, fakeTickets{},
-		app.Options{HoldTTL: time.Minute, TicketPriceMinor: 100}, slog.Default())
+		app.Options{HoldTTL: time.Minute}, slog.Default())
 
 	const workers = 20
 	var wg sync.WaitGroup
@@ -125,7 +116,7 @@ func TestConcurrentHolds_ExactlyOneWins(t *testing.T) {
 		t.Fatalf("hold после освобождения: %v", err)
 	}
 	order, created, err := svc.CreateOrder(ctx, api.CreateOrderInput{HoldIDs: []uuid.UUID{h.ID}, UserID: user, IdempotencyKey: "k-1"})
-	if err != nil || !created || order.Status != api.OrderPending || order.AmountMinor != 100 {
+	if err != nil || !created || order.Status != api.OrderPending || order.AmountMinor != 500000 {
 		t.Fatalf("create order: %+v created=%v err=%v", order, created, err)
 	}
 	if again, created2, err := svc.CreateOrder(ctx, api.CreateOrderInput{HoldIDs: []uuid.UUID{h.ID}, UserID: user, IdempotencyKey: "k-1"}); err != nil || created2 || again.ID != order.ID {
@@ -167,7 +158,7 @@ func (f fakeCatalog) GetEvent(_ context.Context, id uuid.UUID) (catalogapi.Event
 	return catalogapi.Event{ID: id, VenueID: f.venueID, SalesState: catalogapi.SalesOpen}, nil
 }
 func (f fakeCatalog) GetSeat(_ context.Context, seatID int64) (catalogapi.Seat, error) {
-	return catalogapi.Seat{ID: seatID, VenueID: f.venueID}, nil
+	return catalogapi.Seat{ID: seatID, VenueID: f.venueID, SectorID: uuid.MustParse("30000000-0000-4000-8000-0000000003e9")}, nil
 }
 func (f fakeCatalog) SeatMap(context.Context, uuid.UUID) (catalogapi.SeatMap, error) {
 	return catalogapi.SeatMap{}, nil
@@ -203,3 +194,51 @@ func (fakePayment) Charge(context.Context, api.ChargeRequest) (api.ChargeResult,
 type fakeTickets struct{}
 
 func (fakeTickets) Issue(context.Context, api.IssueRequest) error { return nil }
+
+// URL: по умолчанию testcontainers PostgreSQL 17. Для локального запуска
+// SOLDOUT_TEST_PG_URL указывает на отдельный тестовый сервер с правом CREATE DATABASE.
+// Каждый тест получает новую БД, которая удаляется после закрытия пулов.
+func testDatabaseURL(t *testing.T, ctx context.Context) string {
+	t.Helper()
+	if testing.Short() {
+		t.Skip("интеграционный тест (пропуск с -short)")
+	}
+	if raw := os.Getenv("SOLDOUT_TEST_PG_URL"); raw != "" {
+		u, err := url.Parse(raw)
+		if err != nil {
+			t.Fatal(err)
+		}
+		admin, err := pgx.Connect(ctx, raw)
+		if err != nil {
+			t.Fatal(err)
+		}
+		name := "hw1_" + uuid.New().String()[:8]
+		if _, err := admin.Exec(ctx, "CREATE DATABASE "+pgx.Identifier{name}.Sanitize()); err != nil {
+			admin.Close(ctx)
+			t.Fatal(err)
+		}
+		t.Cleanup(func() {
+			cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			defer cancel()
+			_, err := admin.Exec(cleanup, "DROP DATABASE "+pgx.Identifier{name}.Sanitize()+" WITH (FORCE)")
+			if err != nil {
+				t.Error(err)
+			}
+			admin.Close(cleanup)
+		})
+		u.Path = "/" + name
+		return u.String()
+	}
+	pgc, err := tcpostgres.Run(ctx, "postgres:17-alpine",
+		tcpostgres.WithDatabase("soldout"), tcpostgres.WithUsername("soldout"), tcpostgres.WithPassword("soldout"),
+		testcontainers.WithWaitStrategy(wait.ForLog("database system is ready to accept connections").WithOccurrence(2).WithStartupTimeout(60*time.Second)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = pgc.Terminate(context.Background()) })
+	result, err := pgc.ConnectionString(ctx, "sslmode=disable")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return result
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "calls": 800,
+    "total_exec_time": 1989.862,
+    "mean_exec_time": 2.487,
+    "rows": 800,
+    "query": "SELECT count(*) FROM holds WHERE event_id=$1 AND sector_id=$2 AND status=$3"
+  }
+]

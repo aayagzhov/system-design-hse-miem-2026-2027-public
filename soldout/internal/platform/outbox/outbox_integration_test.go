@@ -9,9 +9,6 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
-	"github.com/testcontainers/testcontainers-go"
-	tcpostgres "github.com/testcontainers/testcontainers-go/modules/postgres"
-	"github.com/testcontainers/testcontainers-go/wait"
 	gootel "go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/propagation"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
@@ -19,6 +16,11 @@ import (
 	"github.com/nikolaysavelev/soldout/internal/platform/db"
 	"github.com/nikolaysavelev/soldout/internal/platform/otel"
 	"github.com/nikolaysavelev/soldout/internal/platform/outbox"
+	"github.com/testcontainers/testcontainers-go"
+	tcpostgres "github.com/testcontainers/testcontainers-go/modules/postgres"
+	"github.com/testcontainers/testcontainers-go/wait"
+	"net/url"
+	"os"
 )
 
 type testEvent struct {
@@ -38,18 +40,7 @@ func startDB(t *testing.T) *db.Pool {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
 	t.Cleanup(cancel)
-	pgc, err := tcpostgres.Run(ctx, "postgres:17-alpine",
-		tcpostgres.WithDatabase("soldout"), tcpostgres.WithUsername("soldout"), tcpostgres.WithPassword("soldout"),
-		testcontainers.WithWaitStrategy(wait.ForLog("database system is ready to accept connections").WithOccurrence(2).WithStartupTimeout(60*time.Second)),
-	)
-	if err != nil {
-		t.Fatalf("postgres container: %v", err)
-	}
-	t.Cleanup(func() { _ = pgc.Terminate(context.Background()) })
-	url, err := pgc.ConnectionString(ctx, "sslmode=disable")
-	if err != nil {
-		t.Fatal(err)
-	}
+	url := testDatabaseURL(t, ctx)
 	if err := db.Migrate(ctx, url, slog.Default()); err != nil {
 		t.Fatalf("migrate: %v", err)
 	}
@@ -157,4 +148,52 @@ func TestOutboxAppend(t *testing.T) {
 			t.Fatalf("после ack в outbox осталось %d строк", left)
 		}
 	})
+}
+
+// URL: по умолчанию testcontainers PostgreSQL 17. Для локального запуска
+// SOLDOUT_TEST_PG_URL указывает на отдельный тестовый сервер с правом CREATE DATABASE.
+// Каждый тест получает новую БД, которая удаляется после закрытия пулов.
+func testDatabaseURL(t *testing.T, ctx context.Context) string {
+	t.Helper()
+	if testing.Short() {
+		t.Skip("интеграционный тест (пропуск с -short)")
+	}
+	if raw := os.Getenv("SOLDOUT_TEST_PG_URL"); raw != "" {
+		u, err := url.Parse(raw)
+		if err != nil {
+			t.Fatal(err)
+		}
+		admin, err := pgx.Connect(ctx, raw)
+		if err != nil {
+			t.Fatal(err)
+		}
+		name := "hw1_" + uuid.New().String()[:8]
+		if _, err := admin.Exec(ctx, "CREATE DATABASE "+pgx.Identifier{name}.Sanitize()); err != nil {
+			admin.Close(ctx)
+			t.Fatal(err)
+		}
+		t.Cleanup(func() {
+			cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			defer cancel()
+			_, err := admin.Exec(cleanup, "DROP DATABASE "+pgx.Identifier{name}.Sanitize()+" WITH (FORCE)")
+			if err != nil {
+				t.Error(err)
+			}
+			admin.Close(cleanup)
+		})
+		u.Path = "/" + name
+		return u.String()
+	}
+	pgc, err := tcpostgres.Run(ctx, "postgres:17-alpine",
+		tcpostgres.WithDatabase("soldout"), tcpostgres.WithUsername("soldout"), tcpostgres.WithPassword("soldout"),
+		testcontainers.WithWaitStrategy(wait.ForLog("database system is ready to accept connections").WithOccurrence(2).WithStartupTimeout(60*time.Second)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = pgc.Terminate(context.Background()) })
+	result, err := pgc.ConnectionString(ctx, "sslmode=disable")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return result
 }

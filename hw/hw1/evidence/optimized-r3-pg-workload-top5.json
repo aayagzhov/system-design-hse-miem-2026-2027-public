@@ -1,0 +1,37 @@
+[
+  {
+    "calls": 800,
+    "total_exec_time": 29486.192,
+    "mean_exec_time": 36.858,
+    "rows": 800,
+    "query": "SELECT sector_id FROM booking_sector_prices WHERE event_id=$1 AND sector_id=$2 FOR UPDATE"
+  },
+  {
+    "calls": 800,
+    "total_exec_time": 17996.41,
+    "mean_exec_time": 22.496,
+    "rows": 800,
+    "query": "SELECT base_minor, step_size, growth_bps FROM booking_sector_prices WHERE event_id=$1 AND sector_id=$2 FOR SHARE"
+  },
+  {
+    "calls": 1600,
+    "total_exec_time": 1416.164,
+    "mean_exec_time": 0.885,
+    "rows": 1600,
+    "query": "INSERT INTO catalog_sector_version (event_id, sector_id, version, updated_at) VALUES ($1, $2, $3, now())\n\t\t\tON CONFLICT (event_id, sector_id) DO UPDATE SET version = catalog_sector_version.version + $4, updated_at = now()\n\t\t\tRETURNING version"
+  },
+  {
+    "calls": 800,
+    "total_exec_time": 372.625,
+    "mean_exec_time": 0.466,
+    "rows": 800,
+    "query": "INSERT INTO orders (id, event_id, user_id, status, amount, idempotency_key, created_at, updated_at)\n\t\tVALUES ($1, $2, $3, $4, $5::numeric, $6, $7, $8)"
+  },
+  {
+    "calls": 800,
+    "total_exec_time": 231.66,
+    "mean_exec_time": 0.29,
+    "rows": 800,
+    "query": "INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at, sector_id, price_minor, price_sold_count)\n\t\tVALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)"
+  }
+]

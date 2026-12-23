@@ -1,0 +1,51 @@
+go test ./... -count=1
+?   	github.com/nikolaysavelev/soldout/cmd/mailgw	[no test files]
+?   	github.com/nikolaysavelev/soldout/cmd/notifier	[no test files]
+?   	github.com/nikolaysavelev/soldout/cmd/soldout	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/booking/adapters/http	[no test files]
+ok  	github.com/nikolaysavelev/soldout/internal/booking/adapters/pg	1.426s
+?   	github.com/nikolaysavelev/soldout/internal/booking/api	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/booking/app	[no test files]
+ok  	github.com/nikolaysavelev/soldout/internal/booking/domain	0.342s
+?   	github.com/nikolaysavelev/soldout/internal/catalog/adapters/http	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/catalog/adapters/pg	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/catalog/adapters/valkey	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/catalog/api	[no test files]
+ok  	github.com/nikolaysavelev/soldout/internal/catalog/app	0.284s
+ok  	github.com/nikolaysavelev/soldout/internal/catalog/domain	1.303s
+ok  	github.com/nikolaysavelev/soldout/internal/notification/adapters/http	2.007s
+ok  	github.com/nikolaysavelev/soldout/internal/notification/adapters/kafka	1.164s
+?   	github.com/nikolaysavelev/soldout/internal/notification/adapters/log	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/notification/adapters/outboxpoll	[no test files]
+ok  	github.com/nikolaysavelev/soldout/internal/notification/adapters/pg	1.735s
+?   	github.com/nikolaysavelev/soldout/internal/notification/api	[no test files]
+ok  	github.com/nikolaysavelev/soldout/internal/notification/app	1.745s
+?   	github.com/nikolaysavelev/soldout/internal/payment/adapters/pg	[no test files]
+ok  	github.com/nikolaysavelev/soldout/internal/payment/adapters/psp	1.967s
+?   	github.com/nikolaysavelev/soldout/internal/payment/api	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/payment/app	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/payment/domain	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/platform/cache	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/platform/config	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/platform/db	[no test files]
+ok  	github.com/nikolaysavelev/soldout/internal/platform/eventbus	2.685s
+?   	github.com/nikolaysavelev/soldout/internal/platform/faults	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/platform/httpx	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/platform/log	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/platform/metrics	[no test files]
+ok  	github.com/nikolaysavelev/soldout/internal/platform/otel	2.173s
+ok  	github.com/nikolaysavelev/soldout/internal/platform/outbox	3.129s
+?   	github.com/nikolaysavelev/soldout/internal/queue/adapters/http	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/queue/adapters/pg	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/queue/adapters/valkey	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/queue/api	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/queue/app	[no test files]
+ok  	github.com/nikolaysavelev/soldout/internal/queue/domain	2.470s
+?   	github.com/nikolaysavelev/soldout/internal/ticketing/adapters/http	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/ticketing/adapters/pg	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/ticketing/api	[no test files]
+?   	github.com/nikolaysavelev/soldout/internal/ticketing/app	[no test files]
+ok  	github.com/nikolaysavelev/soldout/internal/ticketing/domain	2.553s
+?   	github.com/nikolaysavelev/soldout/migrations	[no test files]
+?   	github.com/nikolaysavelev/soldout/seed	[no test files]
+?   	github.com/nikolaysavelev/soldout/tools/invariant-checker	[no test files]

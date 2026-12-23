@@ -1,0 +1,16 @@
+Aggregate  (cost=3985.83..3985.84 rows=1 width=8) (actual time=3.597..3.597 rows=1.00 loops=1)
+  Buffers: shared hit=948
+  ->  Bitmap Heap Scan on holds  (cost=1094.55..3985.00 rows=333 width=0) (actual time=3.441..3.576 rows=800.00 loops=1)
+        Recheck Cond: ((event_id = '10000000-0000-4000-8000-000000000001'::uuid) AND (status = ANY ('{active,confirmed}'::text[])))
+        Filter: ((sector_id = '30000000-0000-4000-8000-0000000003e9'::uuid) AND (status = 'confirmed'::text))
+        Rows Removed by Filter: 39000
+        Heap Blocks: exact=742
+        Buffers: shared hit=948
+        ->  Bitmap Index Scan on holds_taken_uidx  (cost=0.00..1094.47 rows=39740 width=0) (actual time=0.836..0.836 rows=40120.00 loops=1)
+              Index Cond: (event_id = '10000000-0000-4000-8000-000000000001'::uuid)
+              Index Searches: 1
+              Buffers: shared hit=206
+Planning:
+  Buffers: shared hit=216 read=1
+Planning Time: 0.427 ms
+Execution Time: 3.614 ms

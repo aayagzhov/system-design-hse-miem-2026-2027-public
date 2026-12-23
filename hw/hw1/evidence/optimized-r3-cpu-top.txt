@@ -1,0 +1,32 @@
+File: soldout
+Type: cpu
+Time: 2026-12-13 22:40:28 MSK
+Duration: 8.09s, Total samples = 1.38s (17.05%)
+Showing nodes accounting for 1.38s, 100% of 1.38s total
+Showing top 25 nodes out of 254
+      flat  flat%   sum%        cum   cum%
+     0.79s 57.25% 57.25%      0.79s 57.25%  syscall.rawsyscalln
+     0.28s 20.29% 77.54%      0.28s 20.29%  runtime.kevent
+     0.11s  7.97% 85.51%      0.11s  7.97%  runtime.pthread_cond_signal
+     0.08s  5.80% 91.30%      0.08s  5.80%  runtime.pthread_cond_wait
+     0.01s  0.72% 92.03%      0.01s  0.72%  encoding/json/internal/jsonwire.NeedEscape
+     0.01s  0.72% 92.75%      0.02s  1.45%  github.com/jackc/pgx/v5.(*ExtendedQueryBuilder).Build
+     0.01s  0.72% 93.48%      0.30s 21.74%  github.com/nikolaysavelev/soldout/internal/booking/app.(*Service).PayOrder
+     0.01s  0.72% 94.20%      0.01s  0.72%  google.golang.org/protobuf/internal/impl.pointer.Apply
+     0.01s  0.72% 94.93%      0.01s  0.72%  internal/abi.(*Type).Pointers (inline)
+     0.01s  0.72% 95.65%      0.01s  0.72%  regexp/syntax.(*Inst).MatchRunePos
+     0.01s  0.72% 96.38%      0.01s  0.72%  runtime.acquirem (inline)
+     0.01s  0.72% 97.10%      0.01s  0.72%  runtime.findObject
+     0.01s  0.72% 97.83%      0.01s  0.72%  runtime.growslice
+     0.01s  0.72% 98.55%      0.03s  2.17%  runtime.mallocgc
+     0.01s  0.72% 99.28%      0.01s  0.72%  runtime.pthread_kill
+     0.01s  0.72%   100%      0.01s  0.72%  runtime.wbBufFlush1
+         0     0%   100%      0.08s  5.80%  _.goready.func1
+         0     0%   100%      0.02s  1.45%  bufio.(*Reader).Peek
+         0     0%   100%      0.03s  2.17%  bufio.(*Reader).ReadByte
+         0     0%   100%      0.05s  3.62%  bufio.(*Reader).fill
+         0     0%   100%      0.13s  9.42%  bufio.(*Writer).Flush
+         0     0%   100%      0.01s  0.72%  encoding/json.(*Encoder).Encode
+         0     0%   100%      0.01s  0.72%  encoding/json/jsontext.(*encoderState).AppendRaw
+         0     0%   100%      0.01s  0.72%  encoding/json/v2.MarshalEncode
+         0     0%   100%      0.01s  0.72%  encoding/json/v2.makeMethodArshaler.func1

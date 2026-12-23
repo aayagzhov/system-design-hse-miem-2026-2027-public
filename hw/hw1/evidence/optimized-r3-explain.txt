@@ -1,0 +1,11 @@
+Aggregate  (cost=22.78..22.79 rows=1 width=8) (actual time=0.140..0.141 rows=1.00 loops=1)
+  Buffers: shared hit=34
+  ->  Index Only Scan using holds_sector_confirmed_idx on holds  (cost=0.29..21.95 rows=333 width=0) (actual time=0.027..0.116 rows=800.00 loops=1)
+        Index Cond: ((event_id = '10000000-0000-4000-8000-000000000001'::uuid) AND (sector_id = '30000000-0000-4000-8000-0000000003e9'::uuid))
+        Heap Fetches: 800
+        Index Searches: 1
+        Buffers: shared hit=34
+Planning:
+  Buffers: shared hit=233
+Planning Time: 0.465 ms
+Execution Time: 0.158 ms

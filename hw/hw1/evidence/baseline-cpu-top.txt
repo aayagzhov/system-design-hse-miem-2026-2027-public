@@ -1,0 +1,32 @@
+File: soldout-baseline
+Type: cpu
+Time: 2026-12-13 22:36:02 MSK
+Duration: 8.04s, Total samples = 1.41s (17.53%)
+Showing nodes accounting for 1.41s, 100% of 1.41s total
+Showing top 25 nodes out of 260
+      flat  flat%   sum%        cum   cum%
+     0.67s 47.52% 47.52%      0.67s 47.52%  syscall.rawsyscalln
+     0.37s 26.24% 73.76%      0.37s 26.24%  runtime.kevent
+     0.14s  9.93% 83.69%      0.14s  9.93%  runtime.pthread_cond_signal
+     0.05s  3.55% 87.23%      0.05s  3.55%  runtime.madvise
+     0.02s  1.42% 88.65%      0.02s  1.42%  runtime.usleep
+     0.01s  0.71% 89.36%      0.01s  0.71%  encoding/json/jsontext.Token.Kind
+     0.01s  0.71% 90.07%      0.35s 24.82%  github.com/jackc/pgx/v5/pgconn.(*PgConn).flushWithPotentialWriteReadDeadlock
+     0.01s  0.71% 90.78%      0.06s  4.26%  github.com/jackc/pgx/v5/pgxpool.(*Conn).Exec
+     0.01s  0.71% 91.49%      0.01s  0.71%  go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp/internal/request.(*RespWriterWrapper).StatusCode
+     0.01s  0.71% 92.20%      0.01s  0.71%  go.opentelemetry.io/otel/sdk/trace.(*tracer).Start
+     0.01s  0.71% 92.91%      0.01s  0.71%  net/http.(*Request).Context
+     0.01s  0.71% 93.62%      0.01s  0.71%  runtime.(*itabTableType).find
+     0.01s  0.71% 94.33%      0.01s  0.71%  runtime.extractHeapBitsSmall
+     0.01s  0.71% 95.04%      0.01s  0.71%  runtime.mallocgcSmallScanNoHeaderSC5
+     0.01s  0.71% 95.74%      0.01s  0.71%  runtime.mallocgcSmallScanNoHeaderSC6
+     0.01s  0.71% 96.45%      0.01s  0.71%  runtime.mallocgcSmallScanNoHeaderSC7
+     0.01s  0.71% 97.16%      0.01s  0.71%  runtime.memclrNoHeapPointers
+     0.01s  0.71% 97.87%      0.01s  0.71%  runtime.procPin
+     0.01s  0.71% 98.58%      0.01s  0.71%  runtime.pthread_mutex_unlock
+     0.01s  0.71% 99.29%      0.01s  0.71%  runtime.tryDeferToSpanScan
+     0.01s  0.71%   100%      0.01s  0.71%  runtime.typePointers.nextFast
+         0     0%   100%      0.09s  6.38%  _.goready.func1
+         0     0%   100%      0.01s  0.71%  bufio.(*Reader).Peek
+         0     0%   100%      0.01s  0.71%  bufio.(*Reader).fill
+         0     0%   100%      0.08s  5.67%  bufio.(*Writer).Flush

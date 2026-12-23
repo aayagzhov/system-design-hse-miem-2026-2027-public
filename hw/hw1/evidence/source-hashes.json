@@ -1,0 +1,6 @@
+{
+  "soldout/internal/booking/adapters/pg/store.go": "aa203df78bcde7d4ca05c076545f204174194aad4bff669cbe5030001d1377c5",
+  "soldout/k6/dynamic-price.js": "f48a3fd0aac1cbf699481f0a90c508f89e125b22be76c43ea2c5f462ec9d0b68",
+  "hw/hw1/evidence/baseline-store.go.txt": "4c9d5a3f5e6bfc5653ed6cd5a4b2a632df79e7a5e343a81e51a2c35c3d4185f4",
+  "hw/hw1/evidence/shared-store.go.txt": "aa203df78bcde7d4ca05c076545f204174194aad4bff669cbe5030001d1377c5"
+}

@@ -1,0 +1,12 @@
+{
+  "k6_exit": 0,
+  "invariants_exit": 0,
+  "wall_seconds": 2.831278,
+  "native_postgres": "PostgreSQL 18.3 (Homebrew) on aarch64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit",
+  "app_gomaxprocs": 2,
+  "app_gomemlimit": "256MiB",
+  "pool_max": 30,
+  "workload_vus": 80,
+  "workload_iterations": 800,
+  "history_paid_orders": 119000
+}

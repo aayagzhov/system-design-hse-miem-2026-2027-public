@@ -1,0 +1,221 @@
+{
+    "metrics": {
+        "http_req_duration{name:hold}": {
+            "p(95)": 44.8366,
+            "p(99)": 50.49951,
+            "max": 63.204,
+            "avg": 25.830281249999985,
+            "p(50)": 24.299,
+            "thresholds": {
+                "p(99)<300": false
+            }
+        },
+        "iterations": {
+            "count": 800,
+            "rate": 690.7520390136751
+        },
+        "v2_completed": {
+            "count": 800,
+            "rate": 690.7520390136751,
+            "thresholds": {
+                "count>=800": false
+            }
+        },
+        "http_req_duration{name:order}": {
+            "p(99)": 24.00719,
+            "max": 28.55,
+            "avg": 11.43559125,
+            "p(50)": 10.4355,
+            "p(95)": 19.256299999999992,
+            "thresholds": {
+                "p(99)<500": false
+            }
+        },
+        "vus": {
+            "value": 80,
+            "min": 80,
+            "max": 80
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 5600,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "vus_max": {
+            "min": 80,
+            "max": 80,
+            "value": 80
+        },
+        "http_req_receiving": {
+            "avg": 0.017948571428571702,
+            "p(50)": 0.011,
+            "p(95)": 0.05,
+            "p(99)": 0.079,
+            "max": 0.967
+        },
+        "http_req_sending": {
+            "avg": 0.00861732142857168,
+            "p(50)": 0.003,
+            "p(95)": 0.017,
+            "p(99)": 0.06402999999999985,
+            "max": 1.485
+        },
+        "http_req_duration{name:tickets}": {
+            "p(99)": 15.606389999999998,
+            "max": 22.491,
+            "avg": 7.433482499999999,
+            "p(50)": 7.2330000000000005,
+            "p(95)": 13.210700000000001,
+            "thresholds": {
+                "p(99)<500": false
+            }
+        },
+        "iteration_duration": {
+            "p(99)": 176.73998641999998,
+            "max": 179.557292,
+            "avg": 113.59687228374996,
+            "p(50)": 112.910979,
+            "p(95)": 147.9599955
+        },
+        "data_received": {
+            "count": 2573824,
+            "rate": 2222342.720077917
+        },
+        "checks": {
+            "passes": 5600,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "http_req_duration{name:pay}": {
+            "avg": 27.537964375000094,
+            "p(50)": 20.4495,
+            "p(95)": 63.70499999999999,
+            "p(99)": 75.81837,
+            "max": 84.587,
+            "thresholds": {
+                "p(99)<1000": false
+            }
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 16.133584999999957,
+            "p(50)": 9.6625,
+            "p(95)": 50.0822,
+            "p(99)": 66.0448,
+            "max": 84.587
+        },
+        "http_req_tls_handshaking": {
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0,
+            "p(50)": 0,
+            "p(95)": 0
+        },
+        "http_req_connecting": {
+            "avg": 0.016865714285714286,
+            "p(50)": 0,
+            "p(95)": 0,
+            "p(99)": 0.9130399999999999,
+            "max": 2.199
+        },
+        "data_sent": {
+            "count": 1126292,
+            "rate": 972485.6194059878
+        },
+        "v2_server_errors": {
+            "passes": 0,
+            "fails": 4800,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_waiting": {
+            "avg": 16.107019107142904,
+            "p(50)": 9.6415,
+            "p(95)": 50.0592,
+            "p(99)": 66.00410000000001,
+            "max": 84.549
+        },
+        "http_req_blocked": {
+            "p(99)": 0.9880299999999999,
+            "max": 2.225,
+            "avg": 0.01900642857143075,
+            "p(50)": 0.001,
+            "p(95)": 0.004
+        },
+        "http_reqs": {
+            "count": 5600,
+            "rate": 4835.264273095726
+        },
+        "http_req_duration": {
+            "max": 84.587,
+            "avg": 16.133584999999957,
+            "p(50)": 9.6625,
+            "p(95)": 50.0822,
+            "p(99)": 66.0448
+        }
+    },
+    "root_group": {
+        "groups": {},
+        "checks": {
+                "queue/join 200": {
+                    "name": "queue/join 200",
+                    "path": "::queue/join 200",
+                    "id": "9400b89077df74d2672baa7f8165d181",
+                    "passes": 800,
+                    "fails": 0
+                },
+                "hold 201": {
+                    "passes": 800,
+                    "fails": 0,
+                    "name": "hold 201",
+                    "path": "::hold 201",
+                    "id": "3a05f7a58e1a62bf36c2fbe52608a9ed"
+                },
+                "order 201, цена из hold": {
+                    "name": "order 201, цена из hold",
+                    "path": "::order 201, цена из hold",
+                    "id": "83f098091e10fca1dcb4fb3ea99316b1",
+                    "passes": 800,
+                    "fails": 0
+                },
+                "paid, цена сохранена": {
+                    "id": "751bf9683f7df78d8388e03c0cd47499",
+                    "passes": 800,
+                    "fails": 0,
+                    "name": "paid, цена сохранена",
+                    "path": "::paid, цена сохранена"
+                },
+                "повтор pay не меняет сумму": {
+                    "passes": 800,
+                    "fails": 0,
+                    "name": "повтор pay не меняет сумму",
+                    "path": "::повтор pay не меняет сумму",
+                    "id": "cbe68d8005ae9529bf99b550d0cad910"
+                },
+                "снимок цены сохранён": {
+                    "name": "снимок цены сохранён",
+                    "path": "::снимок цены сохранён",
+                    "id": "01f2311e28a5eb36fab682f88fc5df67",
+                    "passes": 800,
+                    "fails": 0
+                },
+                "билет выдан": {
+                    "name": "билет выдан",
+                    "path": "::билет выдан",
+                    "id": "88a16a064aa6566077d586c72dd90261",
+                    "passes": 800,
+                    "fails": 0
+                }
+            },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+}
